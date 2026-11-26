@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Malki Nails | עיצוב ציפורניים</title>
 <meta name="description" content="חוויית טיפוח מקצועית ואסתטית לציפורניים מושלמות">
+<meta name="theme-color" content="#FAF9F6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Varela+Round&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
@@ -23,15 +24,24 @@
   --greige1:#CDC3B3; --greige2:#BCB1A0; --greige3:#DDD3C5; --greige4:#AA9F8E;
   --btn:#66523F; --btn-hover:#54412F;
   --shadow:0 24px 70px rgba(74,60,51,.12);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --header-h:92px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;overflow-x:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;overflow-x:hidden;overflow-x:clip}
+body.lb-open{overflow:hidden}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit}
+[hidden]{display:none!important}
 ::selection{background:var(--rose);color:#fff}
 :focus-visible{outline:2px solid var(--mauve);outline-offset:3px}
 .page{width:min(1180px,calc(100% - 70px));margin:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* מרקם נייר עדין על כל הדף */
+body:after{content:"";position:fixed;inset:0;z-index:95;pointer-events:none;opacity:.025;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* ---------- PHOTO SLOTS ---------- */
 /* כל מסגרת תמונה מציגה את התמונה שלך, ואם אין תמונה עדיין מוצג גוון ורוד */
@@ -41,52 +51,58 @@ button,input,select,textarea{font:inherit}
   background-size:cover;background-position:var(--pos,center);background-repeat:no-repeat;
 }
 
-/* ---------- HEADER ---------- */
-header{min-height:92px;padding:8px 0;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:30}
+/* ---------- HEADER (נשאר למעלה, זכוכית עדינה) ---------- */
+header{position:fixed;top:0;left:0;right:0;margin-inline:auto;z-index:60;min-height:var(--header-h);padding:8px 0;display:flex;align-items:center;justify-content:space-between;transition:min-height .5s var(--ease)}
+header:before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:rgba(250,249,246,.82);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);border-bottom:1px solid var(--line);transition:background .4s,box-shadow .4s}
+header:after{content:"";position:absolute;bottom:-1px;inset-inline:calc(50% - 50vw);height:2px;background:linear-gradient(270deg,var(--gold-light),var(--gold));transform-origin:right center;transform:scaleX(var(--progress,0));pointer-events:none}
+header.scrolled{min-height:70px}
+header.scrolled:before{background:rgba(250,249,246,.9);box-shadow:0 10px 30px rgba(74,60,51,.07)}
 .logo{display:flex;flex-direction:column;line-height:1}
-.logo-main{font-family:var(--script);font-size:44px;line-height:1.1;color:var(--ink);direction:ltr}
+.logo-main{font-family:var(--script);font-size:44px;line-height:1.1;color:var(--ink);direction:ltr;transition:font-size .5s var(--ease)}
+header.scrolled .logo-main{font-size:36px}
 .logo-sub{font-size:12px;color:var(--mauve);margin-top:4px}
 nav{display:flex;gap:28px;align-items:center}
-nav a{font-size:15px;position:relative;padding:7px 0}
-nav a:after{content:"";position:absolute;right:0;bottom:0;width:0;height:1.5px;background:var(--gold);transition:.3s}
+nav a{font-size:15px;position:relative;padding:7px 0;transition:color .3s}
+nav a:after{content:"";position:absolute;right:0;bottom:0;width:0;height:1.5px;background:var(--gold);transition:width .45s var(--ease)}
 nav a:hover:after,nav a.active:after{width:100%}
-.top-cta{padding:11px 24px;background:var(--btn);color:#fff;border-radius:100px;border:1px solid var(--gold-light);box-shadow:0 8px 22px rgba(102,82,63,.26);transition:.3s}
-.top-cta:hover{transform:translateY(-2px);background:var(--btn-hover)}
+nav a.active{color:var(--mauve)}
+.top-cta{padding:11px 24px;background:var(--btn);color:#fff;border-radius:100px;border:1px solid var(--gold-light);box-shadow:0 8px 22px rgba(102,82,63,.26);transition:transform .45s var(--ease),box-shadow .45s var(--ease),background-color .3s}
+.top-cta:hover{transform:translateY(-2px);background:var(--btn-hover);box-shadow:0 14px 30px rgba(102,82,63,.3)}
 .menu{display:none;border:0;background:none;cursor:pointer;padding:8px}
+.menu i{transition:transform .4s var(--ease)}
 
 /* ---------- HERO ---------- */
-.hero-wrap{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(circle at 85% 18%,rgba(221,211,197,.7),transparent 46%),linear-gradient(180deg,var(--paper),var(--bg))}
+.hero-wrap{position:relative;isolation:isolate;overflow:hidden;padding-top:var(--header-h);background:radial-gradient(circle at 85% 18%,rgba(221,211,197,.7),transparent 46%),linear-gradient(180deg,var(--paper),var(--bg))}
 .bg-blob{position:absolute;z-index:0;pointer-events:none}
-.bg-marble{top:-90px;left:-110px;width:560px;height:360px;border-radius:0 0 58% 42% / 0 0 72% 52%;
-  background:
-    linear-gradient(118deg,transparent 38%,rgba(255,255,255,.6) 44%,transparent 50%),
-    linear-gradient(140deg,#E6DAC8,#F4F1EA 55%,#E6DAC8);opacity:.95}
-.bg-rose{bottom:-170px;left:-110px;width:300px;height:270px;border-radius:55% 45% 60% 40% / 50% 55% 45% 50%;background:linear-gradient(160deg,#BDA896,#A37E66);opacity:.88}
-.bg-cream{top:36%;right:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,#E2DDD4 0,transparent 68%)}
 .swoosh{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.swoosh path,.swoosh circle{fill:none;vector-effect:non-scaling-stroke}
 
-.hero{position:relative;z-index:2;min-height:660px;display:grid;grid-template-columns:.92fr 1.08fr;gap:50px;align-items:center;padding:50px 0 70px;direction:ltr}
+.hero{position:relative;z-index:2;min-height:600px;display:grid;grid-template-columns:.92fr 1.08fr;gap:50px;align-items:center;padding:50px 0 70px;direction:ltr}
 .hero-copy{direction:rtl;text-align:right;display:flex;flex-direction:column;align-items:flex-start}
 .kicker{font-family:var(--modern);font-weight:300;font-size:14px;letter-spacing:.3em;text-transform:uppercase;line-height:1.4;color:var(--mauve);direction:ltr;text-align:right;margin-bottom:16px}
 .hero h1{font-family:var(--script);font-weight:400;font-size:clamp(58px,7.2vw,100px);line-height:1.02;direction:ltr;text-align:right;color:var(--ink)}
 .hero h1 em{display:block;font-style:normal;color:var(--mauve)}
 .lead{max-width:480px;text-align:right;text-wrap:balance;color:var(--muted);font-size:17px;line-height:2;margin-top:26px}
 .actions{display:flex;align-items:center;gap:26px;margin-top:34px}
-.btn{border:0;border-radius:100px;padding:15px 30px;display:inline-flex;gap:10px;align-items:center;transition:.3s;cursor:pointer;font-size:16px}
+
+/* כפתורים עם ברק עדין במעבר עכבר */
+.btn{border:0;border-radius:100px;padding:15px 30px;display:inline-flex;gap:10px;align-items:center;justify-content:center;cursor:pointer;font-size:16px;transition:transform .45s var(--ease),box-shadow .45s var(--ease),background-color .3s,border-color .3s}
 .btn-main{background:var(--btn);color:#fff;border:1px solid var(--gold-light);box-shadow:0 12px 28px rgba(102,82,63,.24)}
-.btn-main:hover{background:var(--btn-hover)}
+.btn-main:hover{background:var(--btn-hover);box-shadow:0 18px 36px rgba(102,82,63,.3)}
 .btn:hover{transform:translateY(-3px)}
+.btn:active{transform:translateY(-1px)}
+.btn-main,.top-cta,.btn-ghost{position:relative;overflow:hidden;isolation:isolate}
+.btn-main:before,.top-cta:before,.btn-ghost:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.3) 48%,transparent 66%);transform:translateX(-130%);transition:transform .9s var(--ease)}
+.btn-ghost:before{background:linear-gradient(115deg,transparent 30%,rgba(203,185,164,.35) 48%,transparent 66%)}
+.btn-main:hover:before,.top-cta:hover:before,.btn-ghost:hover:before{transform:translateX(130%)}
+.btn-ghost{background:var(--paper);color:var(--ink);border:1px solid var(--gold-light);box-shadow:0 10px 24px rgba(110,88,72,.1)}
+.btn-ghost:hover{border-color:var(--gold);box-shadow:0 16px 32px rgba(110,88,72,.16)}
+.btn svg{width:19px;height:19px;flex:none}
 .simple-link{border-bottom:1.5px solid var(--gold);padding-bottom:5px}
-.signature-note{display:none;align-items:center;gap:14px;color:var(--muted);font-size:14px;margin-top:56px}
-.signature-note:after{content:"";width:56px;height:1px;background:var(--gold)}
 
 /* אזור התמונה בפתיח */
-.hero-art{position:relative;height:600px;direction:ltr}
+.hero-art{position:relative;height:520px;direction:ltr}
 .frame{position:absolute;padding:2px;background:linear-gradient(135deg,var(--gold-light),var(--gold) 50%,var(--gold-light));box-shadow:0 24px 54px rgba(110,88,72,.16)}
-.arch{border-radius:999px 999px 26px 26px}
 .frame.main{left:14%;top:2%;width:68%;height:94%;z-index:3;border-radius:58% 42% 46% 54% / 38% 52% 48% 62%;animation:float 10s ease-in-out infinite,morph 14s ease-in-out infinite}
-.frame.main .ph{border-radius:inherit}
 .frame.main .ph{border-radius:inherit}
 .shape{position:absolute;pointer-events:none}
 .shape-fill{left:26%;top:9%;width:66%;height:88%;z-index:1;background:linear-gradient(160deg,var(--sand),var(--gold-light));opacity:.75;transform:rotate(9deg);border-radius:46% 54% 40% 60% / 56% 44% 56% 44%;animation:morph 16s ease-in-out -5s infinite reverse}
@@ -98,8 +114,13 @@ nav a:hover:after,nav a.active:after{width:100%}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @keyframes morph{0%,100%{border-radius:58% 42% 46% 54% / 38% 52% 48% 62%}50%{border-radius:42% 58% 56% 44% / 54% 42% 58% 46%}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.frame,.shape,.badge svg{animation:none!important}html{scroll-behavior:auto}}
 
+/* כניסה עדינה של הפתיח בטעינת הדף */
+.hero-copy>*{animation:fadeUp 1.1s var(--ease) backwards}
+.hero-copy>*:nth-child(2){animation-delay:.12s}
+.hero-copy>*:nth-child(3){animation-delay:.24s}
+.hero-copy>*:nth-child(4){animation-delay:.36s}
+.hero-art{animation:fadeIn 1.4s var(--ease) .15s backwards}
 
 /* ---------- STRIP ---------- */
 .strip{background:#EBE4D8;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--ink);padding:28px max(35px,calc((100vw - 1180px)/2));display:grid;grid-template-columns:auto 1fr;align-items:center;gap:50px}
@@ -116,30 +137,48 @@ h2{font-family:var(--script);font-weight:400;font-size:clamp(52px,6.2vw,82px);li
 h2 em{font-style:normal;color:var(--mauve)}
 .heading-text{color:var(--muted);font-size:15px;line-height:2;max-width:300px}
 
+/* ---------- SCROLL REVEAL ---------- */
+.reveal:not(.in){opacity:0}
+.reveal.in{animation:fadeUp 1s var(--ease) var(--d,0ms) backwards}
+@keyframes fadeUp{from{opacity:0;translate:0 30px}to{opacity:1;translate:0 0}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
 /* ---------- GALLERY ---------- */
-.gallery-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:70px;gap:18px}
-.gallery-item{position:relative;overflow:hidden;border-radius:26px;cursor:pointer;box-shadow:0 14px 34px rgba(110,88,72,.14);transition:transform .35s,box-shadow .35s}
+.gallery-filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:-22px auto 30px;max-width:940px}
+.chip{border:1px solid var(--gold-light);background:rgba(250,249,246,.7);color:var(--muted);border-radius:100px;padding:9px 22px;font-size:15px;cursor:pointer;transition:background-color .35s,color .35s,border-color .35s,transform .45s var(--ease),box-shadow .45s var(--ease)}
+.chip:hover{border-color:var(--gold);color:var(--ink);transform:translateY(-2px)}
+.chip[aria-pressed="true"]{background:var(--btn);border-color:var(--btn);color:#fff;box-shadow:0 10px 22px rgba(102,82,63,.22)}
+
+.gallery-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:46px;gap:14px;max-width:940px;margin-inline:auto;transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.gallery-grid.switching{opacity:0;transform:translateY(10px)}
+.gallery-item{position:relative;overflow:hidden;border-radius:26px;cursor:pointer;box-shadow:0 14px 34px rgba(110,88,72,.14);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.gallery-item .ph{transition:transform 1.1s var(--ease)}
 .gallery-item:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(110,88,72,.22)}
+.gallery-item:hover .ph{transform:scale(1.04)}
 .g1{grid-column:1/5;grid-row:1/7}.g2{grid-column:5/9;grid-row:1/5}.g3{grid-column:9/13;grid-row:1/7}
-.g4{grid-column:5/9;grid-row:5/10}.g5{grid-column:1/5;grid-row:7/11}.g6{grid-column:9/13;grid-row:7/11}
+.g4{grid-column:5/9;grid-row:5/8}.g5{grid-column:1/5;grid-row:7/12}.g6{grid-column:9/13;grid-row:7/12}
+.g7{grid-column:5/9;grid-row:8/12}
 .g2 .ph{--c1:#E2DDD4;--c2:#BDA896;--c3:#F4F1EA}
 .g3 .ph{--c1:#BDA896;--c2:#F4F1EA;--c3:#A48D78}
 .g4 .ph{--c1:#F4F1EA;--c2:#CBB9A4;--c3:#A37E66}
 .g5 .ph{--c1:#BDA896;--c2:#E2DDD4;--c3:#BDA896}
 .g6 .ph{--c1:#E6DAC8;--c2:#A48D78;--c3:#F4F1EA}
-.gallery-item:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(36,27,24,.55));opacity:0;transition:.35s;pointer-events:none}
-.gallery-caption{position:absolute;left:20px;bottom:12px;z-index:2;color:#fff;font-family:var(--script);font-size:34px;direction:ltr;opacity:0;transform:translateY(10px);transition:.35s}
-.gallery-item:hover:after,.gallery-item:hover .gallery-caption{opacity:1}
-.gallery-item:hover .gallery-caption{transform:translateY(0)}
+/* בזמן סינון - פריסה אחידה */
+.gallery-grid.filtered{grid-template-columns:repeat(3,1fr);grid-auto-rows:260px}
+.gallery-grid.filtered .gallery-item{grid-column:auto;grid-row:auto}
+.gallery-item:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(36,27,24,.55));opacity:0;transition:opacity .45s;pointer-events:none}
+.gallery-caption{position:absolute;left:18px;bottom:10px;z-index:2;color:#fff;font-family:var(--script);font-size:27px;direction:ltr;opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.gallery-item:hover:after,.gallery-item:hover .gallery-caption,.gallery-item:focus-visible:after,.gallery-item:focus-visible .gallery-caption{opacity:1}
+.gallery-item:hover .gallery-caption,.gallery-item:focus-visible .gallery-caption{transform:translateY(0)}
 .gallery-more{display:block;width:max-content;margin:56px auto 0;border-bottom:1.5px solid var(--gold);padding-bottom:5px}
 
 /* ---------- ABOUT ---------- */
 .about{display:grid;grid-template-columns:1fr 1fr;gap:110px;align-items:center}
-.about-visual{height:600px;position:relative;padding:32px 32px 0 0}
+.about-visual{height:510px;position:relative;padding:32px 32px 0 0}
 .about-photo{height:100%;border-radius:20px 130px 20px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden;--c1:#BDA896;--c2:#E2DDD4;--c3:#BDA896}
 .about-photo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .about-outline{position:absolute;inset:0 0 28px 28px;border:1px solid var(--gold);border-radius:20px 130px 20px 20px;pointer-events:none}
-.stamp{position:absolute;left:-30px;bottom:38px;width:116px;height:116px;border-radius:50%;background:#8C7466;color:#fff;display:grid;place-items:center;text-align:center;font-family:var(--serif);font-size:16px;line-height:1;transform:rotate(-9deg);border:2px solid var(--gold-light)}
+.stamp{position:absolute;left:-30px;bottom:38px;width:116px;height:116px;border-radius:50%;background:#8C7466;color:#fff;display:grid;place-items:center;text-align:center;font-family:var(--serif);font-size:16px;line-height:1;transform:rotate(-9deg);border:2px solid var(--gold-light);box-shadow:0 14px 30px rgba(74,60,51,.18)}
 .about-copy p{max-width:470px;color:var(--muted);font-size:17px;line-height:2.05;margin-top:22px}
 .sign{font-family:var(--script);font-size:46px;line-height:1;color:var(--mauve);margin-top:34px;direction:ltr;text-align:right}
 
@@ -153,11 +192,15 @@ h2 em{font-style:normal;color:var(--mauve)}
 .amount small{font-size:.5em;color:var(--mauve);margin-right:3px}
 
 /* שלוש רמות הלק ג׳ל, עם תמונה לכל אחת */
-.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px}
-.tier{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:rgba(250,249,246,.85);display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s,border-color .35s}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px;align-items:stretch}
+.tier{position:relative;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:rgba(250,249,246,.85);display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .35s}
 .tier:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:transparent}
-.tier-photo{height:230px;cursor:pointer;overflow:hidden}
-.tier-photo .ph{transition:transform .6s}
+.tier.featured{border-color:var(--gold);background:var(--paper);box-shadow:0 22px 50px rgba(110,88,72,.14),0 0 0 4px rgba(203,185,164,.18);transform:translateY(-12px)}
+.tier.featured:hover{transform:translateY(-18px);border-color:var(--gold)}
+.tier-badge{position:absolute;top:16px;right:16px;z-index:2;display:inline-flex;align-items:center;gap:7px;padding:6px 15px;border-radius:100px;background:rgba(250,249,246,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--gold-light);color:var(--mauve);font-size:13px;box-shadow:0 6px 16px rgba(74,60,51,.1)}
+.tier-badge:before{content:"✦";font-size:10px;color:var(--gold)}
+.tier-photo{height:190px;cursor:pointer;overflow:hidden}
+.tier-photo .ph{transition:transform 1s var(--ease)}
 .tier:hover .tier-photo .ph{transform:scale(1.05)}
 .tier-body{padding:22px 24px 28px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;flex:1}
 .tier h3{font-family:var(--sans);font-weight:400;font-size:21px}
@@ -171,7 +214,7 @@ h2 em{font-style:normal;color:var(--mauve)}
 
 /* שאר המחירון */
 .price-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px}
-.group{border:1px solid var(--line);border-radius:24px;padding:28px 28px 24px;background:rgba(250,249,246,.7);transition:.35s}
+.group{border:1px solid var(--line);border-radius:24px;padding:28px 28px 24px;background:rgba(250,249,246,.7);transition:background-color .4s,border-color .4s,transform .5s var(--ease)}
 .group:hover{background:var(--greige3);border-color:transparent;transform:translateY(-4px)}
 .group h3{font-family:var(--sans);font-weight:400;font-size:20px;margin-bottom:10px}
 .row{display:flex;align-items:baseline;gap:12px;padding:7px 0;font-size:15px;color:var(--muted)}
@@ -181,7 +224,7 @@ h2 em{font-style:normal;color:var(--mauve)}
 
 /* ---------- GOOD TO KNOW ---------- */
 .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.info-card{border:1px solid var(--line);border-radius:24px;padding:34px 34px 30px;background:rgba(250,249,246,.75);transition:.35s}
+.info-card{border:1px solid var(--line);border-radius:24px;padding:34px 34px 30px;background:rgba(250,249,246,.75);transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .35s}
 .info-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:transparent}
 .info-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
 .info-icon{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold-light);background:var(--paper);color:var(--mauve)}
@@ -205,7 +248,8 @@ h2 em{font-style:normal;color:var(--mauve)}
 .video-wrap{width:min(100%,340px);margin:0 auto 54px;padding:2px;border-radius:30px;background:linear-gradient(135deg,var(--gold-light),var(--gold) 50%,var(--gold-light));box-shadow:var(--shadow)}
 .video-wrap video{display:block;width:100%;max-height:600px;border-radius:28px;background:#2b211e}
 .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
-.review{position:relative;border:1px solid var(--line);border-radius:24px;padding:44px 28px 28px;background:rgba(250,249,246,.8);text-align:center}
+.review{position:relative;border:1px solid var(--line);border-radius:24px;padding:44px 28px 28px;background:rgba(250,249,246,.8);text-align:center;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.review:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
 .review:before{content:"\201D";position:absolute;top:6px;right:0;left:0;font-family:var(--serif);font-size:64px;line-height:1;color:var(--gold-light)}
 .review p{font-size:15.5px;color:var(--muted);line-height:1.95}
 .review cite{display:block;margin-top:16px;font-style:normal;font-size:14px;color:var(--mauve)}
@@ -229,16 +273,47 @@ h2 em{font-style:normal;color:var(--mauve)}
 
 /* ---------- CONTACT ---------- */
 .contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:100px;align-items:start}
+.contact-copy{position:sticky;top:120px}
 .contact-copy p{max-width:390px;color:var(--muted);line-height:2;margin-top:26px;font-size:17px}
 .call-card{background:var(--paper);border-radius:28px;padding:48px 42px;box-shadow:var(--shadow);border:1px solid rgba(164,141,120,.25);display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
 .call-label{font-size:14px;color:var(--mauve)}
 .call-number{font-family:var(--modern);font-weight:200;font-size:clamp(34px,4.4vw,52px);letter-spacing:.02em;direction:ltr;line-height:1.2;color:var(--ink)}
-.call-card .btn{margin-top:16px}
-.call-note{font-size:14px;color:var(--muted);margin-top:6px}
+.call-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:20px;width:100%}
+.call-actions .btn{flex:1 1 200px}
+.call-note{font-size:14px;color:var(--muted);margin-top:10px}
 .place{width:100%;margin-top:22px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:2px}
 .place svg{width:22px;height:22px;fill:none;stroke:var(--mauve);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;margin-bottom:4px}
 .place b{font-weight:400;font-size:18px;color:var(--ink)}
-.place span{font-size:14px;color:var(--muted)}
+
+/* בניית תור מהיר */
+.booking{width:100%;margin-top:26px;padding-top:28px;border-top:1px solid var(--line);text-align:right}
+.bk-head{text-align:center;margin-bottom:20px}
+.bk-title{display:block;font-family:var(--sans);font-size:20px;color:var(--ink)}
+.bk-sub{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.bk-field{border:0;margin:0 0 18px;min-width:0}
+.bk-field legend{font-size:14px;color:var(--mauve);margin-bottom:10px;display:flex;align-items:center;gap:10px;width:100%}
+.bk-field legend:after{content:"";flex:1;height:1px;background:var(--line)}
+.bk-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bk-options.three{grid-template-columns:repeat(3,1fr)}
+.bk-opt{position:relative;display:block;cursor:pointer}
+.bk-opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.bk-opt-body{display:flex;align-items:center;justify-content:space-between;gap:8px;height:100%;padding:11px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(244,241,234,.55);font-size:14px;line-height:1.45;color:var(--muted);transition:border-color .3s,background-color .3s,color .3s,box-shadow .4s var(--ease),transform .4s var(--ease)}
+.bk-opt:hover .bk-opt-body{border-color:var(--gold-light);color:var(--ink)}
+.bk-opt input:checked+.bk-opt-body{border-color:var(--mauve);background:#fff;color:var(--ink);box-shadow:0 8px 20px rgba(110,88,72,.12),inset 0 0 0 1px var(--mauve)}
+.bk-opt input:focus-visible+.bk-opt-body{outline:2px solid var(--mauve);outline-offset:2px}
+.bk-opt-price{flex:none;font-family:var(--modern);font-weight:300;font-size:15px;direction:ltr;unicode-bidi:isolate;color:var(--mauve)}
+.bk-options.three .bk-opt-body{flex-direction:column;justify-content:center;text-align:center;gap:2px}
+.bk-inspo{display:flex;align-items:center;justify-content:center;gap:8px;margin:-4px auto 16px;width:max-content;max-width:100%;padding:6px 8px 6px 14px;border-radius:100px;background:var(--sand);font-size:14px;color:var(--muted)}
+.bk-inspo b{font-family:var(--script);font-weight:400;font-size:24px;line-height:1;color:var(--ink);direction:ltr}
+.bk-inspo button{width:24px;height:24px;border-radius:50%;border:0;background:rgba(255,255,255,.7);color:var(--ink);cursor:pointer;line-height:1}
+.bk-total{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border-radius:18px;background:linear-gradient(135deg,#EFE8DD,#E6DAC8);border:1px solid rgba(164,141,120,.25)}
+.bk-total-label{display:block;font-size:13px;color:var(--mauve)}
+.bk-price{font-size:44px}
+.bk-time{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink)}
+.bk-time svg{width:20px;height:20px;fill:none;stroke:var(--mauve);stroke-width:1.4;stroke-linecap:round}
+.bk-note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px}
+.bk-total.bump .bk-price{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.06)}}
 
 /* ---------- FOOTER ---------- */
 footer{border-top:1px solid var(--line);min-height:130px;display:flex;align-items:center;justify-content:space-between}
@@ -247,20 +322,34 @@ footer p{font-size:13px;color:var(--muted)}
 .mobile-cta{display:none}
 
 /* ---------- LIGHTBOX ---------- */
-.lightbox{position:fixed;inset:0;background:rgba(35,28,25,.92);z-index:100;display:none;place-items:center;padding:30px}
-.lightbox.open{display:grid}
-.lightbox-box{width:min(850px,94vw);height:min(780px,88vh);border-radius:24px;position:relative;overflow:hidden;
+.lightbox{position:fixed;inset:0;background:rgba(35,28,25,.93);z-index:100;display:none;place-items:center;padding:24px}
+.lightbox.open{display:grid;animation:fadeIn .4s var(--ease)}
+.lb-inner{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:22px;width:min(1000px,100%)}
+.lb-figure{display:flex;flex-direction:column;gap:16px;min-width:0}
+.lightbox-box{width:100%;height:min(680px,70vh);border-radius:24px;position:relative;overflow:hidden;
   background-color:#2b211e;
   background-image:var(--img,none),linear-gradient(135deg,#A48D78,#E2DDD4,#A37E66);
   background-size:contain,cover;background-position:center;background-repeat:no-repeat;box-shadow:0 30px 100px rgba(0,0,0,.5)}
-.close{position:absolute;top:18px;left:20px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.35);color:#fff;font-size:24px;cursor:pointer;z-index:2}
-
+.lightbox-box.swap{animation:lbSwap .55s var(--ease)}
+@keyframes lbSwap{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+.lb-bar{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;color:#fff}
+.lb-meta{display:flex;align-items:baseline;gap:16px}
+.lb-caption{font-family:var(--script);font-size:38px;line-height:1;direction:ltr}
+.lb-counter{font-family:var(--modern);font-weight:300;font-size:13px;letter-spacing:.2em;color:var(--gold-light);direction:ltr}
+.lb-cta{padding:12px 24px;font-size:15px}
+.lb-close{position:absolute;top:18px;left:20px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.35);color:#fff;font-size:24px;cursor:pointer;z-index:3;transition:background-color .3s,transform .45s var(--ease)}
+.lb-close:hover{background:rgba(255,255,255,.15);transform:rotate(90deg)}
+.lb-nav{width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background-color .3s,transform .45s var(--ease),border-color .3s}
+.lb-nav:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.7)}
+.lb-prev:hover{transform:translateX(3px)}
+.lb-next:hover{transform:translateX(-3px)}
+.lb-nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---------- DECOR (עדין, מודרני) ---------- */
 main{overflow-x:clip}
 .section,.quote{position:relative}
 .section>*:not(.deco){position:relative;z-index:1}
-.deco{position:absolute;pointer-events:none;z-index:0}
+.deco{position:absolute;pointer-events:none;z-index:0;will-change:translate}
 .orb{border-radius:50%;filter:blur(34px);background:radial-gradient(circle,rgba(203,185,164,.5),transparent 68%)}
 .orb.soft{background:radial-gradient(circle,rgba(230,218,200,.9),transparent 68%)}
 .orbit{border-radius:50%;border:1px solid rgba(164,141,120,.42)}
@@ -275,39 +364,52 @@ main{overflow-x:clip}
 
 /* ---------- RESPONSIVE ---------- */
 @media(max-width:900px){
+  :root{--header-h:76px}
   .dots,.orbit.ring2{display:none}
   .orbit{transform:scale(.7)}
   .page{width:min(100% - 34px,650px)}
-  header{height:auto;min-height:76px;padding:8px 0}
+  header{padding:8px 0}
+  header.scrolled{min-height:64px}
+  header.scrolled .logo-main{font-size:34px}
   .top-cta{display:none}
   .menu{display:flex;flex-direction:column;gap:6px}
   .menu i{display:block;width:26px;height:1.5px;background:var(--ink)}
-  nav{display:none;position:absolute;top:76px;right:0;left:0;flex-direction:column;gap:6px;background:var(--paper);padding:14px 24px 20px;border-radius:0 0 22px 22px;box-shadow:var(--shadow)}
-  nav.open{display:flex}
-  nav a{padding:10px 0;font-size:17px}
+  .menu[aria-expanded="true"] i:first-child{transform:translateY(3.75px) rotate(45deg)}
+  .menu[aria-expanded="true"] i:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+  nav{position:absolute;top:100%;right:0;left:0;flex-direction:column;align-items:stretch;gap:0;background:rgba(250,249,246,.97);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:10px 24px 18px;border-radius:0 0 22px 22px;box-shadow:var(--shadow);
+    opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .35s var(--ease),transform .5s var(--ease),visibility 0s .5s}
+  nav.open{opacity:1;visibility:visible;transform:none;transition:opacity .35s var(--ease),transform .5s var(--ease),visibility 0s}
+  nav a{padding:12px 0;font-size:17px;border-bottom:1px solid var(--line)}
+  nav a:last-child{border-bottom:0}
+  nav a:after{display:none}
+  nav.open a{animation:fadeUp .6s var(--ease) backwards;animation-delay:calc(var(--i,0) * 45ms + 60ms)}
   .hero{display:flex;flex-direction:column-reverse;gap:10px;text-align:center;padding:30px 0 75px;min-height:auto}
   .hero-copy{align-items:center}
   .hero-copy,.kicker,.hero h1,.lead{text-align:center}
   .lead{margin:22px auto 0}
   .actions{justify-content:center}
-  .signature-note{justify-content:center;margin-top:34px}
-  .signature-note:after{display:none}
-  .hero-art{width:100%;height:440px}
+  .hero-art{width:100%;height:380px}
   .badge{width:96px;height:96px}
   .badge text{font-size:8px}
   .strip{grid-template-columns:1fr;gap:6px;padding:28px 24px;text-align:center}
   .section{padding:90px 0}
   .heading{display:block}
   .heading-text{margin-top:20px}
-  .gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:180px;gap:10px}
+  .gallery-filters{margin:-26px 0 24px;gap:8px}
+  .chip{padding:8px 18px;font-size:14px}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:148px;gap:10px}
   .g1{grid-column:1/2;grid-row:1/3}.g2{grid-column:2/3;grid-row:1/2}.g3{grid-column:2/3;grid-row:2/4}
   .g4{grid-column:1/2;grid-row:3/5}.g5{grid-column:1/2;grid-row:5/7}.g6{grid-column:2/3;grid-row:4/6}
+  .g7{grid-column:2/3;grid-row:6/7}
+  .gallery-grid.filtered{grid-template-columns:1fr 1fr;grid-auto-rows:215px}
   .gallery-caption{opacity:1;transform:none;font-size:24px}
   .gallery-item:after{opacity:1}
   .about,.contact{grid-template-columns:1fr;gap:60px}
-  .about-visual{height:500px}
+  .contact-copy{position:static}
+  .about-visual{height:430px}
   .tiers,.price-groups,.info-grid,.review-grid{grid-template-columns:1fr}
-  .tier-photo{height:250px}
+  .tier.featured,.tier.featured:hover{transform:none}
+  .tier-photo{height:205px}
   .included{border-radius:26px;padding:18px 20px}
   .info-card{padding:28px 24px 24px}
   .promo{padding:44px 24px;border-radius:26px}
@@ -315,31 +417,49 @@ main{overflow-x:clip}
   .call-card{padding:34px 22px}
   footer{width:min(100% - 34px,650px);flex-wrap:wrap;justify-content:center;gap:20px;padding:30px 0 90px;text-align:center}
   .mobile-cta{display:flex;position:fixed;z-index:50;bottom:14px;left:14px;right:14px;background:rgba(102,82,63,.95);color:#fff;border-radius:100px;justify-content:center;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .lb-inner{grid-template-columns:1fr;position:relative}
+  .lb-nav{position:absolute;top:calc(min(680px,62vh) / 2 - 24px);width:46px;height:46px;background:rgba(0,0,0,.4);z-index:2}
+  .lb-prev{right:10px}
+  .lb-next{left:10px}
+  .lightbox-box{height:min(680px,62vh)}
+  .lb-bar{justify-content:center;text-align:center}
+  .lb-cta{width:100%}
 }
 @media(max-width:520px){
   .hero h1{font-size:44px}
-  .hero-art{height:380px}
+  .hero-art{height:330px}
   h2{font-size:42px}
-  .about-visual{height:420px}
+  .about-visual{height:360px}
   .about-photo,.about-outline{border-radius:16px 80px 16px 16px}
   .stamp{left:-8px}
+  .gallery-grid.filtered{grid-template-columns:1fr 1fr;grid-auto-rows:190px}
+  .bk-options,.bk-options.three{grid-template-columns:1fr}
+  .bk-options.three .bk-opt-body{flex-direction:row;justify-content:space-between;text-align:right}
+  .bk-total{flex-direction:column;align-items:center;text-align:center;gap:6px}
+}
+
+/* ---------- REDUCED MOTION ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal:not(.in){opacity:1}
 }
 </style>
 </head>
 <body>
 
-<header class="page">
-  <a class="logo" href="#home"><span class="logo-main">Malki</span><span class="logo-sub">עיצוב ציפורניים</span></a>
-  <nav id="nav">
-    <a class="active" href="#home">בית</a>
-    <a href="#gallery">גלריה</a>
-    <a href="#about">עליי</a>
-    <a href="#services">מחירון</a>
-    <a href="#info">טוב לדעת</a>
-    <a href="#reviews">המלצות</a>
+<header class="page" id="siteHeader">
+  <a class="logo" href="#home" aria-label="Malki Nails, חזרה לראש העמוד"><span class="logo-main">Malki</span><span class="logo-sub">עיצוב ציפורניים</span></a>
+  <nav id="nav" aria-label="ניווט ראשי">
+    <a class="active" href="#home" style="--i:0">בית</a>
+    <a href="#gallery" style="--i:1">גלריה</a>
+    <a href="#about" style="--i:2">עליי</a>
+    <a href="#services" style="--i:3">מחירון</a>
+    <a href="#info" style="--i:4">טוב לדעת</a>
+    <a href="#reviews" style="--i:5">המלצות</a>
   </nav>
   <a class="top-cta" href="#contact">קביעת תור</a>
-  <button class="menu" id="menuBtn" aria-label="תפריט"><i></i><i></i></button>
+  <button class="menu" id="menuBtn" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
 </header>
 
 <main>
@@ -394,14 +514,25 @@ main{overflow-x:clip}
     <div><div class="kicker2">העבודות שלי</div><h2>My work</h2></div>
     <p class="heading-text">אוסף קטן מהעיצובים שיצאו מהידיים שלי.<br>כל סט הוא קצת אחר.</p>
   </div>
-  <!-- תמונות הגלריה: images/1.jpg עד images/6.jpg -->
+
+  <!-- כפתורי סינון. כל תמונה מסומנת ב-data-cat (אפשר כמה קטגוריות עם רווח): french / soft / art -->
+  <div class="gallery-filters" role="group" aria-label="סינון עבודות">
+    <button class="chip" type="button" data-filter="all" aria-pressed="true">הכל</button>
+    <button class="chip" type="button" data-filter="french" aria-pressed="false">פרנץ׳</button>
+    <button class="chip" type="button" data-filter="soft" aria-pressed="false">עדין ונקי</button>
+    <button class="chip" type="button" data-filter="art" aria-pressed="false">אמנותי</button>
+  </div>
+
+  <!-- תמונות הגלריה: images/1.jpg עד images/7.jpg
+       data-service = איזה טיפול ייבחר אוטומטית ב"בניית תור מהיר" כשלוחצים "אהבתי" -->
   <div class="gallery-grid">
-    <div class="gallery-item g1" data-lightbox><div class="ph" style="--img:url('images/1.jpg');--pos:center 30%"></div><div class="gallery-caption">Lemon french</div></div>
-    <div class="gallery-item g2" data-lightbox><div class="ph" style="--img:url('images/2.jpg');--pos:66% 50%"></div><div class="gallery-caption">Blossom</div></div>
-    <div class="gallery-item g3" data-lightbox><div class="ph" style="--img:url('images/3.jpg');--pos:center 12%"></div><div class="gallery-caption">Sunny tips</div></div>
-    <div class="gallery-item g4" data-lightbox><div class="ph" style="--img:url('images/4.jpg')"></div><div class="gallery-caption">On fire</div></div>
-    <div class="gallery-item g5" data-lightbox><div class="ph" style="--img:url('images/5.jpg');--pos:center 60%"></div><div class="gallery-caption">Playful</div></div>
-    <div class="gallery-item g6" data-lightbox><div class="ph" style="--img:url('images/6.jpg');--pos:center 55%"></div><div class="gallery-caption">Bold details</div></div>
+    <div class="gallery-item g1" data-lightbox data-cat="french soft" data-service="gel-art"><div class="ph" style="--img:url('images/1.jpg');--pos:center 30%"></div><div class="gallery-caption">Lemon french</div></div>
+    <div class="gallery-item g2" data-lightbox data-cat="art" data-service="gel-complex"><div class="ph" style="--img:url('images/2.jpg');--pos:center 40%"></div><div class="gallery-caption">On fire</div></div>
+    <div class="gallery-item g3" data-lightbox data-cat="french soft" data-service="gel-art"><div class="ph" style="--img:url('images/3.jpg');--pos:center 12%"></div><div class="gallery-caption">Sunny tips</div></div>
+    <div class="gallery-item g4" data-lightbox data-cat="soft" data-service="gel-art"><div class="ph" style="--img:url('images/4.jpg');--pos:66% 50%"></div><div class="gallery-caption">Blossom</div></div>
+    <div class="gallery-item g5" data-lightbox data-cat="art" data-service="gel-complex"><div class="ph" style="--img:url('images/5.jpg');--pos:center 60%"></div><div class="gallery-caption">Playful</div></div>
+    <div class="gallery-item g6" data-lightbox data-cat="art" data-service="gel-complex"><div class="ph" style="--img:url('images/6.jpg');--pos:center 55%"></div><div class="gallery-caption">Bold details</div></div>
+    <div class="gallery-item g7" data-lightbox data-cat="soft art" data-service="gel-art"><div class="ph" style="--img:url('images/7.jpg');--pos:center 45%"></div><div class="gallery-caption">Pink swirl</div></div>
   </div>
   <a class="gallery-more" href="#contact">רוצה לראות עוד?</a>
 </section>
@@ -415,7 +546,7 @@ main{overflow-x:clip}
     <!-- סרטון רקע (בלי סאונד): images/about.mp4. התמונה images/about.jpg מוצגת עד שהסרטון נטען -->
     <div class="about-photo"><div class="ph" style="--img:url('images/about.jpg');--pos:center 62%;--c1:#BDA896;--c2:#E2DDD4;--c3:#BDA896"></div><video autoplay muted loop playsinline preload="auto" poster="images/about.jpg" aria-hidden="true"><source src="images/about.mp4" type="video/mp4"></video></div>
     <div class="about-outline"></div>
-    <div class="stamp">NAIL<br>ART<br>STUDIO</div>
+    <div class="stamp" id="stamp" aria-hidden="true">NAIL<br>ART<br>STUDIO</div>
   </div>
   <div class="about-copy">
     <div class="kicker2">קצת עליי</div>
@@ -437,15 +568,16 @@ main{overflow-x:clip}
   <!-- תמונות המחירון: images/gel-classic.jpg, gel-art.jpg, gel-disney.jpg -->
   <div class="tiers">
     <article class="tier">
-      <div class="tier-photo" data-lightbox><div class="ph" style="--img:url('images/gel-classic.jpg');--pos:center 20%"></div></div>
+      <div class="tier-photo" data-lightbox data-service="gel-classic"><div class="ph" style="--img:url('images/gel-classic.jpg');--pos:center 45%"></div></div>
       <div class="tier-body"><h3>ג׳ל רגיל</h3><p>צבע אחיד, נקי ומדויק.</p><span class="amount"><small>₪</small>130</span></div>
     </article>
-    <article class="tier">
-      <div class="tier-photo" data-lightbox><div class="ph" style="--img:url('images/gel-art.jpg');--pos:center 42%"></div></div>
+    <article class="tier featured">
+      <span class="tier-badge">הכי מבוקש</span>
+      <div class="tier-photo" data-lightbox data-service="gel-art"><div class="ph" style="--img:url('images/gel-art.jpg');--pos:center 42%"></div></div>
       <div class="tier-body"><h3>ג׳ל עם ציור בסיסי</h3><p>נקודות, פרנץ׳ או טאץ׳ עדין.</p><span class="amount"><small>₪</small>140</span></div>
     </article>
     <article class="tier">
-      <div class="tier-photo" data-lightbox><div class="ph" style="--img:url('images/gel-disney.jpg');--pos:center 60%"></div></div>
+      <div class="tier-photo" data-lightbox data-service="gel-complex"><div class="ph" style="--img:url('images/gel-disney.jpg');--pos:center 60%"></div></div>
       <div class="tier-body"><h3>ציור מורכב או דיסני</h3><p>דמויות ועיצובים מושקעים בעבודת יד.</p><span class="amount"><small>₪</small>170</span></div>
     </article>
   </div>
@@ -459,7 +591,7 @@ main{overflow-x:clip}
       <div class="row"><span>ארוכה מאוד</span><i></i><span class="amount"><small>₪</small>320</span></div>
     </article>
     <article class="group">
-      <h3> פדיקור רוסי ברגליים</h3>
+      <h3>פדיקור רוסי ברגליים</h3>
       <div class="row"><span>בסיס</span><i></i><span class="amount"><small>₪</small>150</span></div>
       <div class="row"><span>עם ציור</span><i></i><span class="amount"><small>₪</small>160</span></div>
     </article>
@@ -495,7 +627,7 @@ main{overflow-x:clip}
   <div class="info-grid">
     <article class="info-card">
       <div class="info-head">
-        <span class="info-icon"><svg viewBox="0 0 24 24"><path d="M12 3.5c3 3.6 5.5 6.600 5.500 10a5.500 5.500 0 0 1-11 0c0-3.400 2.500-6.400 5.500-10z"/><path d="M9.500 14a2.500 2.500 0 0 0 2.500 2.500"/></svg></span>
+        <span class="info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5c3 3.6 5.5 6.600 5.500 10a5.500 5.500 0 0 1-11 0c0-3.400 2.500-6.400 5.500-10z"/><path d="M9.500 14a2.500 2.500 0 0 0 2.500 2.500"/></svg></span>
         <h3>שמירה על הציפורניים</h3>
       </div>
       <ul>
@@ -506,7 +638,7 @@ main{overflow-x:clip}
     </article>
     <article class="info-card">
       <div class="info-head">
-        <span class="info-icon"><svg viewBox="0 0 24 24"><path d="M12 3l7 2.800v5.200c0 4.300-2.900 7.700-7 9.500-4.100-1.800-7-5.200-7-9.500V5.800z"/><path d="M9 12l2.200 2.200L15.200 10"/></svg></span>
+        <span class="info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 2.800v5.200c0 4.300-2.900 7.700-7 9.500-4.100-1.800-7-5.200-7-9.500V5.800z"/><path d="M9 12l2.200 2.200L15.200 10"/></svg></span>
         <h3>אחריות</h3>
       </div>
       <div class="big-num"><b>14</b><span>ימי אחריות</span></div>
@@ -514,7 +646,7 @@ main{overflow-x:clip}
     </article>
     <article class="info-card">
       <div class="info-head">
-        <span class="info-icon"><svg viewBox="0 0 24 24"><rect x="4" y="5.500" width="16" height="14.500" rx="2.500"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/></svg></span>
+        <span class="info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5.500" width="16" height="14.500" rx="2.500"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/></svg></span>
         <h3>תורים</h3>
       </div>
       <ul>
@@ -527,7 +659,7 @@ main{overflow-x:clip}
     </article>
     <article class="info-card">
       <div class="info-head">
-        <span class="info-icon"><svg viewBox="0 0 24 24"><path d="M12 4l1.700 4.600L18.500 10l-4.800 1.400L12 16l-1.700-4.600L5.500 10l4.800-1.400z"/><path d="M18 16.500v3M16.500 18h3"/></svg></span>
+        <span class="info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4l1.700 4.600L18.500 10l-4.800 1.400L12 16l-1.700-4.600L5.500 10l4.800-1.400z"/><path d="M18 16.500v3M16.500 18h3"/></svg></span>
         <h3>החומרים שלי</h3>
       </div>
       <p>אני עובדת רק עם חברות שאני סומכת עליהן.</p>
@@ -583,10 +715,45 @@ main{overflow-x:clip}
   <div class="call-card">
     <div class="call-label">לקביעת תור</div>
     <a class="call-number" href="tel:+972583228347">058-322-8347</a>
-    <a class="btn btn-main" href="tel:+972583228347">התקשרי עכשיו</a>
+
+    <!-- בניית תור מהיר: המחירים והזמנים נמצאים בסקריפט למטה (SERVICES / REMOVAL) -->
+    <div class="booking" id="booking">
+      <div class="bk-head">
+        <span class="bk-title">בניית תור מהיר</span>
+        <span class="bk-sub">בחרי טיפול וקבלי הערכת מחיר וזמן</span>
+      </div>
+      <fieldset class="bk-field">
+        <legend>הטיפול העיקרי</legend>
+        <div class="bk-options" id="bkServices"></div>
+      </fieldset>
+      <fieldset class="bk-field">
+        <legend>הורדת ג׳ל</legend>
+        <div class="bk-options three" id="bkRemoval"></div>
+      </fieldset>
+      <div class="bk-inspo" id="bkInspo" hidden>בהשראת <b id="bkInspoName"></b><button type="button" id="bkInspoClear" aria-label="הסרת ההשראה">×</button></div>
+      <div class="bk-total" id="bkTotal" aria-live="polite">
+        <div>
+          <span class="bk-total-label">סה״כ משוער</span>
+          <span class="amount bk-price"><small>₪</small><span id="bkPrice">130</span></span>
+        </div>
+        <div class="bk-time">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></svg>
+          <span id="bkTime">כשעה וחצי</span>
+        </div>
+      </div>
+      <p class="bk-note">המחיר והזמן משוערים. המחיר הסופי נקבע בסטודיו.</p>
+    </div>
+
+    <div class="call-actions">
+      <a class="btn btn-ghost" id="waBtn" href="https://wa.me/972583228347" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#A37E66" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.500 19.500l1.100-3.900A8 8 0 1 1 8.600 18.600z"/><path d="M9.300 8.800c.2 2.600 2.300 4.900 5 5.400l.9-1.100-1.700-.9-.7.6a4.200 4.200 0 0 1-2.100-2.100l.6-.7-.9-1.700z"/></svg>
+        שליחת פרטים בוואטסאפ
+      </a>
+      <a class="btn btn-main" href="tel:+972583228347">התקשרי עכשיו</a>
+    </div>
     <p class="call-note">תורים נקבעים לפחות שלושה ימים מראש</p>
     <div class="place">
-      <svg viewBox="0 0 24 24"><path d="M12 21s-6.500-5.800-6.500-11a6.500 6.500 0 0 1 13 0c0 5.200-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.500-5.800-6.500-11a6.500 6.500 0 0 1 13 0c0 5.200-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/></svg>
       <b>הר נוף, ירושלים</b>
     </div>
   </div>
@@ -602,32 +769,305 @@ main{overflow-x:clip}
 
 <a class="mobile-cta" href="tel:+972583228347">התקשרי לקביעת תור</a>
 
-<div class="lightbox" id="lightbox"><div class="lightbox-box" id="lightboxBox"><button class="close" aria-label="סגירה">×</button></div></div>
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="תצוגת תמונה">
+  <button class="lb-close" id="lbClose" type="button" aria-label="סגירה">×</button>
+  <div class="lb-inner">
+    <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="התמונה הקודמת"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <figure class="lb-figure">
+      <div class="lightbox-box" id="lightboxBox" role="img" aria-label=""></div>
+      <figcaption class="lb-bar">
+        <div class="lb-meta"><span class="lb-caption" id="lbCaption"></span><span class="lb-counter" id="lbCounter"></span></div>
+        <button class="btn btn-main lb-cta" id="lbCta" type="button">אהבתי! לקביעת תור בעיצוב דומה</button>
+      </figcaption>
+    </figure>
+    <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="התמונה הבאה"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  </div>
+</div>
 
 <script>
-// תפריט במובייל
-const nav = document.getElementById('nav');
-document.getElementById('menuBtn').addEventListener('click', () => nav.classList.toggle('open'));
-nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+const $ = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// הגדלת תמונה בגלריה
-const lightbox = document.getElementById('lightbox');
-const box = document.getElementById('lightboxBox');
-document.querySelectorAll('[data-lightbox]').forEach(item => {
-  item.addEventListener('click', () => {
-    const img = item.querySelector('.ph').style.getPropertyValue('--img');
-    box.style.setProperty('--img', img);
-    lightbox.classList.add('open');
+/* ========== תפריט במובייל ========== */
+const nav = $('#nav');
+const menuBtn = $('#menuBtn');
+function setMenu(open) {
+  nav.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', open);
+  menuBtn.setAttribute('aria-label', open ? 'סגירת תפריט' : 'פתיחת תפריט');
+}
+menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+document.addEventListener('click', e => {
+  if (nav.classList.contains('open') && !nav.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false);
+});
+
+/* ========== כותרת: הקטנה בגלילה + פס התקדמות + פרלקסה ========== */
+const header = $('#siteHeader');
+const parallaxEls = $$('.deco.orb, .deco.orbit').map(el => ({
+  el,
+  host: el.parentElement,
+  speed: el.classList.contains('orb') ? 0.14 : el.classList.contains('ring2') ? -0.07 : 0.09
+}));
+const stamp = $('#stamp');
+const aboutSection = $('#about');
+let ticking = false;
+
+function onScroll() {
+  const y = window.scrollY;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  header.style.setProperty('--progress', max > 0 ? Math.min(y / max, 1).toFixed(4) : 0);
+  header.classList.toggle('scrolled', y > 30);
+
+  if (!reduceMotion) {
+    const vh = window.innerHeight;
+    for (const p of parallaxEls) {
+      const r = p.host.getBoundingClientRect();
+      if (r.bottom < -300 || r.top > vh + 300) continue;
+      const off = (r.top + r.height / 2 - vh / 2) * p.speed;
+      p.el.style.translate = `0 ${off.toFixed(1)}px`;
+    }
+    const ar = aboutSection.getBoundingClientRect();
+    if (ar.bottom > 0 && ar.top < vh) {
+      const prog = (ar.top + ar.height / 2 - vh / 2) / vh;
+      stamp.style.rotate = `${(prog * -16).toFixed(2)}deg`;
+    }
+  }
+  ticking = false;
+}
+const requestTick = () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } };
+window.addEventListener('scroll', requestTick, { passive: true });
+window.addEventListener('resize', requestTick);
+onScroll();
+
+/* ========== סימון הקישור הפעיל בתפריט ========== */
+const navLinks = $$('#nav a');
+const linkFor = new Map(navLinks.map(a => [a.getAttribute('href').slice(1), a]));
+if ('IntersectionObserver' in window) {
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach(a => { a.classList.remove('active'); a.removeAttribute('aria-current'); });
+      const a = linkFor.get(entry.target.id);
+      if (a) { a.classList.add('active'); a.setAttribute('aria-current', 'true'); }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  ['home', 'gallery', 'about', 'services', 'info', 'reviews', 'contact'].forEach(id => {
+    const s = document.getElementById(id);
+    if (s) spy.observe(s);
+  });
+}
+
+/* ========== אנימציות כניסה בגלילה ========== */
+const revealSel = '.section .heading, .gallery-filters, .gallery-item, .about-visual, .about-copy > *, .sub-title, .tier, .included, .group, .info-card, .review, .promo, .contact-copy, .call-card, .quote blockquote, .strip > *';
+if ('IntersectionObserver' in window && !reduceMotion) {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  $$(revealSel).forEach(el => {
+    const sibs = [...el.parentElement.children].filter(c => c.matches(revealSel));
+    el.style.setProperty('--d', `${(sibs.indexOf(el) % 6) * 90}ms`);
+    el.classList.add('reveal');
+    io.observe(el);
+  });
+}
+
+/* ========== סינון הגלריה ========== */
+const grid = $('.gallery-grid');
+const galleryItems = $$('.gallery-item');
+const chips = $$('.chip');
+chips.forEach(chip => chip.addEventListener('click', () => {
+  const f = chip.dataset.filter;
+  chips.forEach(c => c.setAttribute('aria-pressed', c === chip));
+  const apply = () => {
+    galleryItems.forEach(it => { it.hidden = f !== 'all' && !it.dataset.cat.split(' ').includes(f); });
+    grid.classList.toggle('filtered', f !== 'all');
+  };
+  if (reduceMotion) { apply(); return; }
+  grid.classList.add('switching');
+  setTimeout(() => { apply(); requestAnimationFrame(() => grid.classList.remove('switching')); }, 300);
+}));
+
+/* ========== בניית תור מהיר ========== */
+/* אפשר לעדכן כאן מחירים וזמנים משוערים (בדקות) */
+const SERVICES = {
+  'gel-classic': { name: 'ג׳ל רגיל', price: 130, min: 90 },
+  'gel-art':     { name: 'ג׳ל עם ציור בסיסי', price: 140, min: 105 },
+  'gel-complex': { name: 'ציור מורכב או דיסני', price: 170, min: 135 },
+  'build-long':  { name: 'בנייה ארוכה', price: 260, min: 150 },
+  'build-xlong': { name: 'בנייה ארוכה מאוד', price: 320, min: 180 },
+  'pedi-basic':  { name: 'פדיקור רוסי, בסיס', price: 150, min: 60 },
+  'pedi-art':    { name: 'פדיקור רוסי, עם ציור', price: 160, min: 75 }
+};
+const REMOVAL = {
+  none:  { name: 'ללא', price: 0, min: 0 },
+  mine:  { name: 'ג׳ל שנעשה אצלי', price: 20, min: 15 },
+  other: { name: 'ג׳ל ממקום אחר', price: 40, min: 25 }
+};
+const WA_NUMBER = '972583228347';
+
+function buildOptions(container, data, group, checkedKey) {
+  container.innerHTML = Object.entries(data).map(([key, o]) => `
+    <label class="bk-opt">
+      <input type="radio" name="${group}" value="${key}" ${key === checkedKey ? 'checked' : ''}>
+      <span class="bk-opt-body"><span>${o.name}</span><span class="bk-opt-price">${o.price ? '₪' + o.price : ''}</span></span>
+    </label>`).join('');
+}
+buildOptions($('#bkServices'), SERVICES, 'service', 'gel-classic');
+buildOptions($('#bkRemoval'), REMOVAL, 'removal', 'none');
+
+let inspiration = '';
+let shownPrice = 130;
+
+function formatTime(min) {
+  const m = Math.round(min / 15) * 15;
+  const named = { 60: 'כשעה', 75: 'כשעה ורבע', 90: 'כשעה וחצי', 120: 'כשעתיים', 150: 'כשעתיים וחצי', 180: 'כשלוש שעות' };
+  if (named[m]) return named[m];
+  const h = Math.floor(m / 60), r = m % 60;
+  return `כ-${h}:${String(r).padStart(2, '0')} שעות`;
+}
+
+function animatePrice(to) {
+  const el = $('#bkPrice');
+  const from = shownPrice;
+  shownPrice = to;
+  if (reduceMotion || from === to) { el.textContent = to; return; }
+  const start = performance.now();
+  const step = now => {
+    const t = Math.min((now - start) / 450, 1);
+    const e = 1 - Math.pow(1 - t, 3);
+    el.textContent = Math.round(from + (to - from) * e);
+    if (t < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+  const total = $('#bkTotal');
+  total.classList.remove('bump'); void total.offsetWidth; total.classList.add('bump');
+}
+
+function updateBooking() {
+  const s = SERVICES[$('input[name="service"]:checked').value];
+  const r = REMOVAL[$('input[name="removal"]:checked').value];
+  const price = s.price + r.price;
+  const time = formatTime(s.min + r.min);
+  animatePrice(price);
+  $('#bkTime').textContent = time;
+
+  const lines = [
+    'היי מלכי, אשמח לקבוע תור 💅',
+    `טיפול: ${s.name} (₪${s.price})`,
+    `הורדת ג׳ל: ${r.price ? `${r.name} (₪${r.price})` : 'ללא'}`
+  ];
+  if (inspiration) lines.push(`בהשראת העיצוב: ${inspiration}`);
+  lines.push(`סה״כ משוער: ₪${price}, ${time}`);
+  $('#waBtn').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+
+  $('#bkInspo').hidden = !inspiration;
+  $('#bkInspoName').textContent = inspiration;
+}
+$('#booking').addEventListener('change', updateBooking);
+$('#bkInspoClear').addEventListener('click', () => { inspiration = ''; updateBooking(); });
+updateBooking();
+
+function selectService(key, inspo) {
+  const input = $(`input[name="service"][value="${key}"]`);
+  if (input) input.checked = true;
+  inspiration = inspo || '';
+  updateBooking();
+}
+
+/* ========== הגדלת תמונה (גלריה + מחירון) ========== */
+const lightbox = $('#lightbox');
+const box = $('#lightboxBox');
+const lbCaption = $('#lbCaption');
+const lbCounter = $('#lbCounter');
+let lbList = [], lbIndex = 0, lastFocus = null;
+
+function itemInfo(item) {
+  const cap = item.querySelector('.gallery-caption')?.textContent
+           || item.closest('.tier')?.querySelector('h3')?.textContent || '';
+  return { img: item.querySelector('.ph').style.getPropertyValue('--img'), cap, service: item.dataset.service };
+}
+function showSlide(i) {
+  lbIndex = (i + lbList.length) % lbList.length;
+  const d = itemInfo(lbList[lbIndex]);
+  box.style.setProperty('--img', d.img);
+  box.setAttribute('aria-label', d.cap);
+  lbCaption.textContent = d.cap;
+  lbCaption.style.direction = /[֐-׿]/.test(d.cap) ? 'rtl' : 'ltr';
+  lbCaption.style.fontFamily = /[֐-׿]/.test(d.cap) ? 'var(--sans)' : '';
+  lbCaption.style.fontSize = /[֐-׿]/.test(d.cap) ? '20px' : '';
+  lbCounter.textContent = `${lbIndex + 1} / ${lbList.length}`;
+  const multi = lbList.length > 1;
+  $('#lbPrev').hidden = !multi; $('#lbNext').hidden = !multi; lbCounter.hidden = !multi;
+  box.classList.remove('swap'); void box.offsetWidth; box.classList.add('swap');
+}
+function openLightbox(item) {
+  lastFocus = document.activeElement;
+  lbList = item.classList.contains('gallery-item') ? galleryItems.filter(it => !it.hidden) : $$('.tier-photo');
+  lightbox.classList.add('open');
+  document.body.classList.add('lb-open');
+  showSlide(lbList.indexOf(item));
+  $('#lbClose').focus();
+}
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  document.body.classList.remove('lb-open');
+  if (lastFocus) lastFocus.focus({ preventScroll: true });
+}
+
+$$('[data-lightbox]').forEach(item => {
+  const cap = itemInfo(item).cap;
+  item.setAttribute('tabindex', '0');
+  item.setAttribute('role', 'button');
+  item.setAttribute('aria-label', `הגדלת תמונה${cap ? ': ' + cap : ''}`);
+  item.addEventListener('click', () => openLightbox(item));
+  item.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(item); }
   });
 });
-document.querySelector('.close').addEventListener('click', () => lightbox.classList.remove('open'));
-lightbox.addEventListener('click', e => { if (e.target.id === 'lightbox') lightbox.classList.remove('open'); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
+$('#lbClose').addEventListener('click', closeLightbox);
+$('#lbPrev').addEventListener('click', () => showSlide(lbIndex - 1));
+$('#lbNext').addEventListener('click', () => showSlide(lbIndex + 1));
+lightbox.addEventListener('click', e => { if (e.target === lightbox || e.target.classList.contains('lb-inner')) closeLightbox(); });
+$('#lbCta').addEventListener('click', () => {
+  const d = itemInfo(lbList[lbIndex]);
+  const isGallery = lbList[lbIndex].classList.contains('gallery-item');
+  selectService(d.service || 'gel-classic', isGallery ? d.cap : '');
+  closeLightbox();
+  $('#booking').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+});
 
-// הסרטון מוצג רק אם הקובץ images/video.mp4 קיים
-const videoWrap = document.getElementById('videoWrap');
+// החלקה באצבע במובייל (ימין לשמאל = התמונה הבאה)
+let touchX = null;
+box.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+box.addEventListener('touchend', e => {
+  if (touchX === null || lbList.length < 2) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 45) showSlide(lbIndex + (dx < 0 ? 1 : -1));
+  touchX = null;
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (lightbox.classList.contains('open')) closeLightbox(); setMenu(false); return; }
+  if (!lightbox.classList.contains('open')) return;
+  // באתר מימין לשמאל: חץ שמאלה = הבאה, חץ ימינה = הקודמת
+  if (e.key === 'ArrowLeft') showSlide(lbIndex + 1);
+  if (e.key === 'ArrowRight') showSlide(lbIndex - 1);
+  if (e.key === 'Tab') {
+    const f = $$('button:not([hidden])', lightbox);
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
+
+/* ========== הסרטון מוצג רק אם הקובץ images/video.mp4 קיים ========== */
+const videoWrap = $('#videoWrap');
 videoWrap.querySelector('video').addEventListener('loadedmetadata', () => videoWrap.hidden = false);
-
 </script>
 </body>
 </html>
