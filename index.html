@@ -279,7 +279,14 @@ h2 em{font-style:normal;color:var(--mauve)}
 .call-label{font-size:14px;color:var(--mauve)}
 .call-number{font-family:var(--modern);font-weight:200;font-size:clamp(34px,4.4vw,52px);letter-spacing:.02em;direction:ltr;line-height:1.2;color:var(--ink)}
 .call-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:20px;width:100%}
-.call-actions .btn{flex:1 1 200px}
+.call-actions>.btn,.mail-wrap{flex:1 1 200px}
+.mail-wrap{position:relative;display:flex}
+.mail-wrap .btn{width:100%}
+.mail-menu{position:absolute;bottom:calc(100% + 10px);right:0;left:0;z-index:5;display:flex;flex-direction:column;padding:8px;border-radius:18px;background:#fff;border:1px solid var(--gold-light);box-shadow:0 18px 44px rgba(74,60,51,.18);text-align:right;animation:fadeUp .35s var(--ease)}
+.mail-menu-title{font-size:12.5px;color:var(--mauve);padding:4px 12px 6px}
+.mail-menu a,.mail-menu button{display:block;width:100%;text-align:right;padding:10px 12px;border:0;border-radius:12px;background:none;color:var(--ink);font-size:15px;cursor:pointer;transition:background-color .25s}
+.mail-menu a:hover,.mail-menu button:hover,.mail-menu a:focus-visible,.mail-menu button:focus-visible{background:var(--bg)}
+.mail-menu button{border-top:1px solid var(--line);border-radius:0 0 12px 12px;margin-top:4px;color:var(--muted)}
 .call-note{font-size:14px;color:var(--muted);margin-top:10px}
 .place{width:100%;margin-top:22px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:2px}
 .place svg{width:22px;height:22px;fill:none;stroke:var(--mauve);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;margin-bottom:4px}
@@ -745,10 +752,19 @@ main{overflow-x:clip}
     </div>
 
     <div class="call-actions">
-      <a class="btn btn-ghost" id="mailBtn" href="mailto:malkiamar2007@gmail.com">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#A37E66" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="M4.500 7l7.500 6 7.500-6"/></svg>
-        שליחת פרטים במייל
-      </a>
+      <div class="mail-wrap">
+        <button class="btn btn-ghost" id="mailBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="mailMenu">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#A37E66" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="M4.500 7l7.500 6 7.500-6"/></svg>
+          שליחת פרטים במייל
+        </button>
+        <div class="mail-menu" id="mailMenu" hidden>
+          <span class="mail-menu-title">לשלוח דרך:</span>
+          <a id="mailGmail" href="#" target="_blank" rel="noopener">Gmail</a>
+          <a id="mailOutlook" href="#" target="_blank" rel="noopener">Outlook / Hotmail</a>
+          <a id="mailApp" href="#">אפליקציית המייל במחשב / בטלפון</a>
+          <button type="button" id="mailCopy">העתקת הפרטים</button>
+        </div>
+      </div>
       <a class="btn btn-main" href="tel:+972583228347">התקשרי עכשיו</a>
     </div>
     <p class="call-note">תורים נקבעים לפחות שלושה ימים מראש</p>
@@ -909,6 +925,26 @@ const REMOVAL = {
   other: { name: 'ג׳ל ממקום אחר', price: 40, min: 25 }
 };
 const BOOKING_EMAIL = 'malkiamar2007@gmail.com';
+let mailText = '';
+
+// תפריט בחירת דרך שליחת המייל
+const mailBtn = $('#mailBtn');
+const mailMenu = $('#mailMenu');
+function setMailMenu(open) {
+  mailMenu.hidden = !open;
+  mailBtn.setAttribute('aria-expanded', open);
+  if (open) $('#mailGmail').focus();
+}
+mailBtn.addEventListener('click', () => setMailMenu(mailMenu.hidden));
+mailMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMailMenu(false)));
+document.addEventListener('click', e => { if (!mailMenu.hidden && !e.target.closest('.mail-wrap')) setMailMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !mailMenu.hidden) { setMailMenu(false); mailBtn.focus(); } });
+$('#mailCopy').addEventListener('click', async () => {
+  const btn = $('#mailCopy');
+  try { await navigator.clipboard.writeText(mailText); btn.textContent = 'הועתק! אפשר להדביק במייל ✓'; }
+  catch { btn.textContent = `לא הצלחתי להעתיק. המייל: ${BOOKING_EMAIL}`; }
+  setTimeout(() => { btn.textContent = 'העתקת הפרטים'; }, 2600);
+});
 
 function buildOptions(container, data, group, checkedKey) {
   container.innerHTML = Object.entries(data).map(([key, o]) => `
@@ -965,7 +1001,11 @@ function updateBooking() {
   lines.push(`סה״כ משוער: ₪${price}, ${time}`);
   const subject = `בקשה לתור: ${s.name}`;
   const body = lines.join('\n') + '\n\nשם:\nטלפון:\nימים ושעות שנוחים לי:\n';
-  $('#mailBtn').href = `mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const su = encodeURIComponent(subject), bo = encodeURIComponent(body), to = encodeURIComponent(BOOKING_EMAIL);
+  $('#mailGmail').href = `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${su}&body=${bo}`;
+  $('#mailOutlook').href = `https://outlook.live.com/mail/0/deeplink/compose?to=${to}&subject=${su}&body=${bo}`;
+  $('#mailApp').href = `mailto:${BOOKING_EMAIL}?subject=${su}&body=${bo}`;
+  mailText = `אל: ${BOOKING_EMAIL}\nנושא: ${subject}\n\n${body}`;
 
   $('#bkInspo').hidden = !inspiration;
   $('#bkInspoName').textContent = inspiration;
