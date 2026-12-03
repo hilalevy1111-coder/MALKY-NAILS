@@ -6,6 +6,18 @@
 <title>Malki Nails | עיצוב ציפורניים</title>
 <meta name="description" content="חוויית טיפוח מקצועית ואסתטית לציפורניים מושלמות">
 <meta name="theme-color" content="#FAF9F6">
+<!-- תצוגה מקדימה כשמשתפים את הקישור (וואטסאפ, פייסבוק וכו') -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="Malki Nails">
+<meta property="og:title" content="Malki Nails | עיצוב ציפורניים">
+<meta property="og:description" content="עיצוב ציפורניים מדויק, נשי ואלגנטי. הר נוף, ירושלים.">
+<meta property="og:url" content="https://hilalevy1111-coder.github.io/MALKY-NAILS/">
+<meta property="og:image" content="https://hilalevy1111-coder.github.io/MALKY-NAILS/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Malki Nails - עיצוב ציפורניים">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Varela+Round&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
@@ -247,7 +259,20 @@ h2 em{font-style:normal;color:var(--mauve)}
 .reviews{padding-top:20px}
 .video-wrap{width:min(100%,340px);margin:0 auto 54px;padding:2px;border-radius:30px;background:linear-gradient(135deg,var(--gold-light),var(--gold) 50%,var(--gold-light));box-shadow:var(--shadow)}
 .video-wrap video{display:block;width:100%;max-height:600px;border-radius:28px;background:#2b211e}
-.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
+.review-slider{position:relative;margin-top:50px}
+.review-grid{--gap:22px;display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:8px 2px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.review-grid::-webkit-scrollbar{display:none}
+.review-grid>.review{flex:0 0 calc((100% - 2*var(--gap))/3);scroll-snap-align:start;margin:0}
+.review-hint{position:absolute;left:-26px;top:calc(50% - 31px);transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;cursor:pointer;transition:opacity .4s var(--ease)}
+.review-hint-arrow{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--gold-light),var(--gold));color:#fff;font-size:30px;line-height:1;padding-bottom:4px;box-shadow:var(--shadow);animation:hintNudge 1.6s var(--ease) infinite}
+.review-hint-text{font-size:12.5px;color:var(--mauve);background:rgba(250,249,246,.92);padding:2px 10px;border-radius:20px;white-space:nowrap}
+.review-hint:hover .review-hint-arrow{animation-play-state:paused;filter:brightness(1.05)}
+.review-hint.hide{opacity:0;pointer-events:none}
+@keyframes hintNudge{0%,100%{translate:0 0}50%{translate:-8px 0}}
+.review-nav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:18px}
+.review-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(250,249,246,.9);color:var(--mauve);font-size:20px;line-height:1;cursor:pointer;transition:background .3s,color .3s,opacity .3s}
+.review-nav button:hover{background:var(--mauve);color:#fff}
+.review-nav button:disabled{opacity:.35;cursor:default;background:rgba(250,249,246,.9);color:var(--mauve)}
 .review{position:relative;border:1px solid var(--line);border-radius:24px;padding:44px 28px 28px;background:rgba(250,249,246,.8);text-align:center;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
 .review:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
 .review:before{content:"\201D";position:absolute;top:6px;right:0;left:0;font-family:var(--serif);font-size:64px;line-height:1;color:var(--gold-light)}
@@ -327,6 +352,14 @@ footer{border-top:1px solid var(--line);min-height:130px;display:flex;align-item
 footer p{font-size:13px;color:var(--muted)}
 .footer-links{display:flex;gap:26px;font-size:14px}
 .mobile-cta{display:none}
+/* קרדיט עיצוב האתר */
+.credit{display:flex;flex-direction:column;align-items:center;gap:4px;padding:26px 0 34px;border-top:1px solid var(--line);text-align:center}
+.credit-mark{font-size:10px;color:var(--gold-light);margin-bottom:4px}
+.credit p{font-size:13px;color:var(--muted);line-height:1.8}
+.credit b{font-weight:400;color:var(--ink)}
+.credit-sub{font-size:12.5px!important}
+.credit a{font-family:var(--modern);font-weight:300;letter-spacing:.03em;color:var(--mauve);direction:ltr;unicode-bidi:isolate;border-bottom:1px solid transparent;transition:border-color .3s,color .3s}
+.credit a:hover{color:var(--ink);border-bottom-color:var(--gold)}
 
 /* ---------- LIGHTBOX ---------- */
 .lightbox{position:fixed;inset:0;background:rgba(35,28,25,.93);z-index:100;display:none;place-items:center;padding:24px}
@@ -414,7 +447,10 @@ main{overflow-x:clip}
   .about,.contact{grid-template-columns:1fr;gap:60px}
   .contact-copy{position:static}
   .about-visual{height:430px}
-  .tiers,.price-groups,.info-grid,.review-grid{grid-template-columns:1fr}
+  .tiers,.price-groups,.info-grid{grid-template-columns:1fr}
+  .review-grid>.review{flex-basis:calc((100% - var(--gap))/2)}
+  .review-hint{left:4px}
+  .review-hint-arrow{width:46px;height:46px;font-size:26px}
   .tier.featured,.tier.featured:hover{transform:none}
   .tier-photo{height:205px}
   .included{border-radius:26px;padding:18px 20px}
@@ -422,7 +458,8 @@ main{overflow-x:clip}
   .promo{padding:44px 24px;border-radius:26px}
   .contact{padding-top:70px}
   .call-card{padding:34px 22px}
-  footer{width:min(100% - 34px,650px);flex-wrap:wrap;justify-content:center;gap:20px;padding:30px 0 90px;text-align:center}
+  footer{width:min(100% - 34px,650px);flex-wrap:wrap;justify-content:center;gap:20px;padding:30px 0;text-align:center}
+  .credit{width:min(100% - 34px,650px);padding:22px 0 96px}
   .mobile-cta{display:flex;position:fixed;z-index:50;bottom:14px;left:14px;right:14px;background:rgba(102,82,63,.95);color:#fff;border-radius:100px;justify-content:center;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
   .lb-inner{grid-template-columns:1fr;position:relative}
   .lb-nav{position:absolute;top:calc(min(680px,62vh) / 2 - 24px);width:46px;height:46px;background:rgba(0,0,0,.4);z-index:2}
@@ -433,6 +470,7 @@ main{overflow-x:clip}
   .lb-cta{width:100%}
 }
 @media(max-width:520px){
+  .review-grid>.review{flex-basis:86%;scroll-snap-align:center}
   .hero h1{font-size:44px}
   .hero-art{height:330px}
   h2{font-size:42px}
@@ -688,11 +726,24 @@ main{overflow-x:clip}
     <video controls playsinline preload="metadata"><source src="images/video.mp4?v=2" type="video/mp4"></video>
   </div>
 
-  <!-- TODO: להחליף בהמלצות אמיתיות של לקוחות (טקסט + שם) -->
-  <div class="review-grid">
-    <blockquote class="review"><p>כאן תופיע המלצה של לקוחה.</p><cite>שם הלקוחה</cite></blockquote>
-    <blockquote class="review"><p>כאן תופיע המלצה של לקוחה.</p><cite>שם הלקוחה</cite></blockquote>
-    <blockquote class="review"><p>כאן תופיע המלצה של לקוחה.</p><cite>שם הלקוחה</cite></blockquote>
+  <div class="review-slider">
+  <div class="review-grid" id="reviewTrack">
+    <blockquote class="review"><p>מלכי פשוט מקצועית ברמה אחרת. כל פרט קטן מטופל בעדינות ובדיוק, הכל נקי ומסודר, והיחס האישי מרגיש כאילו באתי לחברה טובה. תמיד יוצאת ממנה עם חיוך.</p><cite>שרי</cite></blockquote>
+    <blockquote class="review"><p>אני מגיעה כבר הרבה זמן ולא מחליפה. האווירה נעימה ורגועה, מלכי מקשיבה בדיוק למה שאני רוצה ותמיד נותנת עצות טובות. הזמן אצלה הוא בשבילי זמן של כיף.</p><cite>רחלי</cite></blockquote>
+    <blockquote class="review"><p>הלכתי להרבה מניקוריסטיות ואף פעם לא החזיק לי יותר משבועיים. אצל מלכי זה פשוט אחרת, אני חוזרת להוריד רק אחרי המון זמן והכל עדיין שלם ויפה. מצאתי את המקום שלי!</p><cite>אביגיל</cite></blockquote>
+    <blockquote class="review"><p>ביקשתי ציור של מיניון ולא האמנתי כמה זה יצא מושלם! כל הפרטים, העיניים, המשקפיים, ממש כמו מהסרט. כולם עצרו אותי לשאול איפה עשיתי. התלהבתי ברמות!</p><cite>שרה</cite></blockquote>
+    <blockquote class="review"><p>עשיתי אצל מלכי ליס ובנייה והתוצאה מדהימה. ציפורניים חזקות, טבעיות ואלגנטיות, בדיוק כמו שחלמתי. רואים שהיא עובדת בקפדנות ובאהבה.</p><cite>רבקה</cite></blockquote>
+    <blockquote class="review"><p>תמיד רציתי בנייה ארוכה ופחדתי שזה ייראה מוגזם או יישבר. מלכי עשתה לי בנייה ארוכה מהממת, עדינה ומסודרת, שמחזיקה מצוין. ממש מרגישה מטופחת.</p><cite>שרה</cite></blockquote>
+    <blockquote class="review"><p>מלכי עשתה לי ציור מהמם לפני נסיעה לחו"ל, והוא החזיק את כל הטיסה ואת כל בין הזמנים, חודש וחצי! חזרתי אליה להוריד והציפורניים עדיין היו נראות יפות. לא האמנתי.</p><cite>מרים</cite></blockquote>
+  </div>
+  <button type="button" class="review-hint" id="reviewHint" aria-label="להמלצות נוספות">
+    <span class="review-hint-arrow">&#8249;</span>
+    <span class="review-hint-text">עוד המלצות</span>
+  </button>
+  <div class="review-nav">
+    <button type="button" id="reviewPrev" aria-label="המלצה קודמת">&#8250;</button>
+    <button type="button" id="reviewNext" aria-label="המלצה הבאה">&#8249;</button>
+  </div>
   </div>
 </section>
 
@@ -782,6 +833,11 @@ main{overflow-x:clip}
   <p>הר נוף, ירושלים ✦ נוצר באהבה</p>
   <div class="footer-links"><a href="#home">בית</a><a href="#gallery">גלריה</a><a href="#services">מחירון</a><a href="#contact">יצירת קשר</a></div>
 </footer>
+
+<div class="page credit">
+  <span class="credit-mark" aria-hidden="true">✦</span>
+  <p>עיצוב ובניית האתר: <a href="mailto:hilalevy1111@gmail.com">hilalevy1111@gmail.com</a></p>
+</div>
 
 <a class="mobile-cta" href="tel:+972583228347">התקשרי לקביעת תור</a>
 
@@ -877,7 +933,7 @@ if ('IntersectionObserver' in window) {
 }
 
 /* ========== אנימציות כניסה בגלילה ========== */
-const revealSel = '.section .heading, .gallery-filters, .gallery-item, .about-visual, .about-copy > *, .sub-title, .tier, .included, .group, .info-card, .review, .promo, .contact-copy, .call-card, .quote blockquote, .strip > *';
+const revealSel = '.section .heading, .gallery-filters, .gallery-item, .about-visual, .about-copy > *, .sub-title, .tier, .included, .group, .info-card, .review-slider, .promo, .contact-copy, .call-card, .quote blockquote, .strip > *';
 if ('IntersectionObserver' in window && !reduceMotion) {
   const io = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -1110,6 +1166,29 @@ document.addEventListener('keydown', e => {
 /* ========== הסרטון מוצג רק אם הקובץ images/video.mp4 קיים ========== */
 const videoWrap = $('#videoWrap');
 videoWrap.querySelector('video').addEventListener('loadedmetadata', () => videoWrap.hidden = false);
+
+/* ========== סליידר המלצות (גלילה הצידה, RTL) ========== */
+(() => {
+  const track = $('#reviewTrack'), prev = $('#reviewPrev'), next = $('#reviewNext');
+  const step = () => {
+    const card = track.querySelector('.review');
+    return card.offsetWidth + parseFloat(getComputedStyle(track).columnGap || 0);
+  };
+  const update = () => {
+    const pos = Math.abs(track.scrollLeft), max = track.scrollWidth - track.clientWidth;
+    prev.disabled = pos <= 2;
+    next.disabled = pos >= max - 2;
+    hint.classList.toggle('hide', next.disabled);
+  };
+  const hint = $('#reviewHint');
+  hint.addEventListener('click', () => track.scrollBy({ left: -step() }));
+  // ב-RTL הגלילה "קדימה" היא שמאלה (ערך שלילי)
+  next.addEventListener('click', () => track.scrollBy({ left: -step() }));
+  prev.addEventListener('click', () => track.scrollBy({ left: step() }));
+  track.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
 </script>
 </body>
 </html>
