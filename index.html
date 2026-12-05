@@ -182,7 +182,11 @@ h2 em{font-style:normal;color:var(--mauve)}
 .gallery-caption{position:absolute;left:18px;bottom:10px;z-index:2;color:#fff;font-family:var(--script);font-size:27px;direction:ltr;opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
 .gallery-item:hover:after,.gallery-item:hover .gallery-caption,.gallery-item:focus-visible:after,.gallery-item:focus-visible .gallery-caption{opacity:1}
 .gallery-item:hover .gallery-caption,.gallery-item:focus-visible .gallery-caption{transform:translateY(0)}
-.gallery-more{display:block;width:max-content;margin:56px auto 0;border-bottom:1.5px solid var(--gold);padding-bottom:5px}
+.gallery-more{display:flex;align-items:center;gap:10px;width:max-content;margin:56px auto 0;background:none;border:0;border-bottom:1.5px solid var(--gold);padding:0 0 5px;font:inherit;color:inherit;cursor:pointer}
+.gallery-more:after{content:"";width:7px;height:7px;border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(-45deg);transition:transform .4s var(--ease)}
+.gallery-more[aria-expanded="true"]:after{transform:translateY(2px) rotate(135deg)}
+/* תמונות נוספות - נכנסות אוטומטית מתחת לפריסה הראשית */
+.gallery-item.extra{grid-column:span 4;grid-row:span 6}
 
 /* ---------- ABOUT ---------- */
 .about{display:grid;grid-template-columns:1fr 1fr;gap:110px;align-items:center}
@@ -441,6 +445,7 @@ main{overflow-x:clip}
   .g1{grid-column:1/2;grid-row:1/3}.g2{grid-column:2/3;grid-row:1/2}.g3{grid-column:2/3;grid-row:2/4}
   .g4{grid-column:1/2;grid-row:3/5}.g5{grid-column:1/2;grid-row:5/7}.g6{grid-column:2/3;grid-row:4/6}
   .g7{grid-column:2/3;grid-row:6/7}
+  .gallery-item.extra{grid-column:span 1;grid-row:span 2}
   .gallery-grid.filtered{grid-template-columns:1fr 1fr;grid-auto-rows:215px}
   .gallery-caption{opacity:1;transform:none;font-size:24px}
   .gallery-item:after{opacity:1}
@@ -568,18 +573,23 @@ main{overflow-x:clip}
     <button class="chip" type="button" data-filter="art" aria-pressed="false">אמנותי</button>
   </div>
 
-  <!-- תמונות הגלריה: images/1.jpg עד images/7.jpg
+  <!-- תמונות הגלריה: images/1.jpg עד images/10.jpg
+       7 הראשונות מוצגות בפריסה הראשית. תמונות עם class="extra" (ו-hidden) מופיעות רק אחרי לחיצה על "הצגת עבודות נוספות".
+       כדי להוסיף תמונה: להעתיק שורה של extra ולשנות את שם הקובץ, הכיתוב והקטגוריה.
        data-service = איזה טיפול ייבחר אוטומטית ב"בניית תור מהיר" כשלוחצים "אהבתי" -->
   <div class="gallery-grid">
     <div class="gallery-item g1" data-lightbox data-cat="french soft" data-service="gel-art"><div class="ph" style="--img:url('images/1.jpg?v=2');--pos:center 30%"></div><div class="gallery-caption">Lemon french</div></div>
     <div class="gallery-item g2" data-lightbox data-cat="art" data-service="gel-complex"><div class="ph" style="--img:url('images/2.jpg?v=2');--pos:center 40%"></div><div class="gallery-caption">On fire</div></div>
-    <div class="gallery-item g3" data-lightbox data-cat="french soft" data-service="gel-art"><div class="ph" style="--img:url('images/3.jpg?v=2');--pos:center 12%"></div><div class="gallery-caption">Sunny tips</div></div>
+    <div class="gallery-item g3" data-lightbox data-cat="soft art" data-service="gel-art"><div class="ph" style="--img:url('images/3.jpg?v=3');--pos:center 55%"></div><div class="gallery-caption">Golden blush</div></div>
     <div class="gallery-item g4" data-lightbox data-cat="soft" data-service="gel-art"><div class="ph" style="--img:url('images/4.jpg?v=2');--pos:66% 50%"></div><div class="gallery-caption">Blossom</div></div>
     <div class="gallery-item g5" data-lightbox data-cat="art" data-service="gel-complex"><div class="ph" style="--img:url('images/5.jpg?v=2');--pos:center 60%"></div><div class="gallery-caption">Playful</div></div>
-    <div class="gallery-item g6" data-lightbox data-cat="art" data-service="gel-complex"><div class="ph" style="--img:url('images/6.jpg?v=2');--pos:center 55%"></div><div class="gallery-caption">Bold details</div></div>
+    <div class="gallery-item g6" data-lightbox data-cat="french soft" data-service="gel-art"><div class="ph" style="--img:url('images/6.jpg?v=3');--pos:center 40%"></div><div class="gallery-caption">Lilac french</div></div>
     <div class="gallery-item g7" data-lightbox data-cat="soft art" data-service="gel-art"><div class="ph" style="--img:url('images/7.jpg?v=2');--pos:center 45%"></div><div class="gallery-caption">Pink swirl</div></div>
+    <div class="gallery-item extra" hidden data-lightbox data-cat="french soft" data-service="gel-art"><div class="ph" style="--img:url('images/8.jpg?v=3');--pos:center 12%"></div><div class="gallery-caption">Sunny tips</div></div>
+    <div class="gallery-item extra" hidden data-lightbox data-cat="art" data-service="gel-complex"><div class="ph" style="--img:url('images/9.jpg?v=3');--pos:center 55%"></div><div class="gallery-caption">Bold details</div></div>
+    <div class="gallery-item extra" hidden data-lightbox data-cat="art" data-service="gel-complex"><div class="ph" style="--img:url('images/10.jpg?v=3');--pos:center 65%"></div><div class="gallery-caption">Cozy knit</div></div>
   </div>
-  <a class="gallery-more" href="#contact">רוצה לראות עוד?</a>
+  <button type="button" class="gallery-more" id="galleryMore" aria-expanded="false">הצגת עבודות נוספות</button>
 </section>
 
 <!-- ===================== ABOUT ===================== -->
@@ -952,17 +962,39 @@ if ('IntersectionObserver' in window && !reduceMotion) {
 const grid = $('.gallery-grid');
 const galleryItems = $$('.gallery-item');
 const chips = $$('.chip');
-chips.forEach(chip => chip.addEventListener('click', () => {
-  const f = chip.dataset.filter;
-  chips.forEach(c => c.setAttribute('aria-pressed', c === chip));
-  const apply = () => {
-    galleryItems.forEach(it => { it.hidden = f !== 'all' && !it.dataset.cat.split(' ').includes(f); });
-    grid.classList.toggle('filtered', f !== 'all');
-  };
-  if (reduceMotion) { apply(); return; }
+const moreBtn = $('#galleryMore');
+const extraCount = galleryItems.filter(it => it.classList.contains('extra')).length;
+let galleryFilter = 'all', galleryExpanded = false;
+
+function renderGallery() {
+  const all = galleryFilter === 'all';
+  galleryItems.forEach(it => {
+    const isExtra = it.classList.contains('extra');
+    it.hidden = all ? (isExtra && !galleryExpanded) : !it.dataset.cat.split(' ').includes(galleryFilter);
+  });
+  grid.classList.toggle('filtered', !all);
+  // הכפתור מופיע רק בתצוגת "הכל" וכשיש תמונות נוספות
+  moreBtn.hidden = !all || !extraCount;
+  moreBtn.setAttribute('aria-expanded', galleryExpanded);
+  moreBtn.textContent = galleryExpanded ? 'הצגת פחות' : `הצגת עבודות נוספות (${extraCount})`;
+}
+function switchGallery(change) {
+  if (reduceMotion) { change(); renderGallery(); return; }
   grid.classList.add('switching');
-  setTimeout(() => { apply(); requestAnimationFrame(() => grid.classList.remove('switching')); }, 300);
+  setTimeout(() => { change(); renderGallery(); requestAnimationFrame(() => grid.classList.remove('switching')); }, 300);
+}
+
+chips.forEach(chip => chip.addEventListener('click', () => {
+  chips.forEach(c => c.setAttribute('aria-pressed', c === chip));
+  switchGallery(() => { galleryFilter = chip.dataset.filter; });
 }));
+moreBtn.addEventListener('click', () => {
+  const collapsing = galleryExpanded;
+  switchGallery(() => { galleryExpanded = !galleryExpanded; });
+  // בסגירה - לגלול חזרה לתחילת הגלריה כדי שהעמוד לא "יקפוץ"
+  if (collapsing) $('#gallery').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+});
+renderGallery();
 
 /* ========== בניית תור מהיר ========== */
 /* אפשר לעדכן כאן מחירים וזמנים משוערים (בדקות) */
